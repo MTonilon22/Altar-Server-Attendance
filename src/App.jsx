@@ -5,6 +5,7 @@ import "@fontsource/lexend/400.css";
 import "@fontsource/lexend/600.css";
 import "@fontsource/lexend/700.css";
 import "./style.css";
+import { api } from "./api.js";
 import { Avatar, shrink } from "./Photo.jsx";
 import { parseSchedule } from "./csv.js";
 import Leaderboards from "./Leaderboards.jsx";
@@ -13,18 +14,6 @@ const today = () => new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD
 const label = (t) => { const [h, m] = t.split(":"); return `${h % 12 || 12}:${m} ${h < 12 ? "AM" : "PM"}`; };
 const pretty = (d) => new Date(`${d}T12:00`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
 
-let password = "";
-
-async function api(path, body) {
-  const res = await fetch(path, {
-    method: body ? "POST" : "GET",
-    headers: { "x-password": encodeURIComponent(password) },
-    body: body && JSON.stringify(body),
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.message);
-  return data;
-}
 
 const Head = ({ text, error }) => (
   <span className="head">
@@ -427,6 +416,7 @@ function Schedule() {
 
 function Admin() {
   const [value, setValue] = useState("");
+  const [email, setEmail] = useState("");
   const [ok, setOk] = useState(false);
   const [tried, setTried] = useState(false);
   const [tab, setTab] = useState("Attendance");
@@ -435,16 +425,17 @@ function Admin() {
   async function login(e) {
     e.preventDefault();
     setTried(true);
-    if (!value.trim()) return;
-    password = value;
-    try { await api("/api/members"); setOk(true); notify("You have logged in successfully."); }
-    catch (err) { notify(err instanceof TypeError ? "Cannot reach the laptop. Please try again." : "Wrong password. Please try again.", "error"); }
+    if (!email.trim() || !value.trim()) return;
+    
+    try { await api("/api/login", { email: email.trim(), password: value }); setOk(true); notify("You have logged in successfully."); }
+    catch (err) { notify(err instanceof TypeError ? "Cannot reach the laptop. Please try again." : "Wrong email or password. Please try again.", "error"); }
   }
 
   if (!ok) return (
     <>
     {toast}
     <form className="card" noValidate onSubmit={login}>
+      <Field text="Admin email" type="email" tried={tried} value={email} onChange={setEmail} placeholder="Enter admin email" />
       <Field text="Admin password" type="password" tried={tried} value={value} onChange={setValue} placeholder="Enter admin password" />
       <button>Log in</button>
     </form>
