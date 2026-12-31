@@ -45,7 +45,7 @@ export function stats(
     (s) =>
       first &&
       s.date >= first &&
-      (s.date < today || (s.date === today && minutes(s.mass) <= nowMin)),
+      (s.date < today || (s.date === today && minutes(s.mass) + 90 <= nowMin)),
   );
 
   const people = members.map((name) => {

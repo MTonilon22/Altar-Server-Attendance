@@ -54,12 +54,21 @@ export async function api(url, body) {
   }
   if (path === "/api/today") {
     const masses = ok(await db.rpc("todays_masses"));
-    return { date: today(), masses: masses.map((m) => label(m.mass_time)), next: "" };
+    // open from 45 minutes before the Mass until 90 minutes after it
+    const [h, min] = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Manila" }).split(":").map(Number);
+    const now = h * 60 + min, status = {};
+    for (const m of masses) {
+      const [mh, mm] = m.mass_time.split(":").map(Number), start = mh * 60 + mm, from = Math.max(start - 45, 0);
+      status[label(m.mass_time)] = now < from ? `Opens ${label(`${Math.floor(from / 60)}:${String(from % 60).padStart(2, "0")}`)}` : now < start + 90 ? "Open" : "Closed";
+    }
+    const open = Object.keys(status).filter((k) => status[k] === "Open");
+    return { date: today(), masses: masses.map((m) => label(m.mass_time)), status, open, next: "" };
   }
   if (path === "/api/sign") {
     const mass = ok(await db.rpc("todays_masses")).find((m) => label(m.mass_time) === body.mass);
     const result = mass ? ok(await db.rpc("sign_in", { first: clean(body.first), last: clean(body.last), mass: mass.id })) : "no_mass";
     if (result === "not_registered") fail("Name not found.");
+    if (result === "closed") fail("Sign-in for this Mass is not open.");
     if (result === "no_mass") fail("Please choose one of today's Masses.");
     return { message: result === "already" ? "already" : "ok" };
   }

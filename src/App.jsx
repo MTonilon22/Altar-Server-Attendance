@@ -55,7 +55,7 @@ function SignIn() {
   async function submit(e) {
     e.preventDefault();
     setTried(true);
-    if (!first.trim() || !last.trim() || !day.masses.includes(mass)) return;
+    if (!first.trim() || !last.trim() || !day.open.includes(mass)) return;
     setBusy(true);
     try {
       const { message: reply } = await api("/api/sign", { first, last, mass });
@@ -87,16 +87,16 @@ function SignIn() {
       <p className="day">{pretty(day.date)}</p>
       <Field text="First name" tried={tried} value={first} onChange={setFirst} placeholder="Enter your first name" />
       <Field text="Last name" tried={tried} value={last} onChange={setLast} placeholder="Enter your last name" />
-      <fieldset className={tried && !day.masses.includes(mass) ? "invalid" : ""}>
-        <legend><Head text="Which Mass are you serving?" error={tried && !day.masses.includes(mass) ? "Please select a Mass." : ""} /></legend>
+      <fieldset className={tried && !day.open.includes(mass) ? "invalid" : ""}>
+        <legend><Head text="Which Mass are you serving?" error={tried && !day.open.includes(mass) ? "Please select a Mass." : ""} /></legend>
         {day.masses.map((m) => (
           <label key={m}>
-            <input type="radio" name="mass" value={m} checked={mass === m} onChange={() => setMass(m)} />
-            <span>{m}</span>
+            <input type="radio" name="mass" value={m} checked={mass === m && day.open.includes(m)} disabled={!day.open.includes(m)} onChange={() => setMass(m)} />
+            <span>{m}<small>{day.status[m]}</small></span>
           </label>
         ))}
       </fieldset>
-      <button disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
+      <button disabled={busy || !day.open.length}>{busy ? "Signing in…" : "Sign in"}</button>
       {toast}
     </form>
   );
