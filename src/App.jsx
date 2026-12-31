@@ -6,6 +6,8 @@ import "@fontsource/lexend/600.css";
 import "@fontsource/lexend/700.css";
 import "./style.css";
 import { api } from "./api.js";
+import Directory from "./Directory.jsx";
+import Profiles from "./Profiles.jsx";
 import { Avatar, shrink } from "./Photo.jsx";
 import { parseSchedule } from "./csv.js";
 import Leaderboards from "./Leaderboards.jsx";
@@ -444,10 +446,10 @@ function Admin() {
   return (
     <>
       {toast}
-      <nav>{["Attendance", "Schedule", "Servers", "Leaderboards"].map((t) => (
+      <nav>{["Attendance", "Schedule", "Servers", "Leaderboards", "Profiles"].map((t) => (
         <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>{t}</button>
       ))}</nav>
-      {tab === "Attendance" ? <Leader /> : tab === "Schedule" ? <Schedule /> : tab === "Leaderboards" ? <Leaderboards api={api} /> : <Members />}
+      {tab === "Attendance" ? <Leader /> : tab === "Profiles" ? <Profiles /> : tab === "Schedule" ? <Schedule /> : tab === "Leaderboards" ? <Leaderboards api={api} /> : <Members />}
     </>
   );
 }
@@ -455,6 +457,6 @@ function Admin() {
 createRoot(document.getElementById("root")).render(
   <>
     <header><img src="/knights-192.png" alt="" /><h1>SPC Knights</h1></header>
-    <main>{location.pathname === "/admin" ? <Admin /> : <SignIn />}</main>
+    <main>{location.pathname === "/admin" ? <Admin /> : <><SignIn /><Directory /></>}</main>
   </>
 );

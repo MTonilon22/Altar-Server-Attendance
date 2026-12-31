@@ -897,3 +897,7 @@ header img{width:104px;height:104px;margin:0 auto 10px;border-radius:24px;box-sh
 .lb .totals p{background:#fbf5f3}
 .lb .totals strong{color:#8f0007}
 .lb .place .avatar{box-shadow:0 6px 14px #0002}
+
+.directory{margin-top:16px}
+.choices{margin-bottom:12px}
+.directory>.card{margin-top:12px}
