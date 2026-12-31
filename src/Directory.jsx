@@ -29,19 +29,28 @@ function WhoServed() {
   const names = (rows ?? []).filter((r) => r.mass_time === mass && r.name);
 
   return (
-    <div className="card">
-      <label className="field">Date<input type="date" value={date} onChange={(e) => setDate(e.target.value)} /></label>
-      <label className="field">Mass time
-        <select value={mass} onChange={(e) => setPicked(e.target.value)} disabled={!times.length}>
+    <>
+      <section className="card filters">
+        <input type="date" aria-label="Date" value={date} onChange={(e) => setDate(e.target.value)} />
+        <select aria-label="Mass time" value={mass} onChange={(e) => setPicked(e.target.value)} disabled={!times.length}>
           {times.length ? times.map((t) => <option key={t} value={t}>{time(t)}</option>) : <option value="">No Mass</option>}
         </select>
-      </label>
-      {error && <p className="message">{error}</p>}
-      {!error && !rows && <p>Loading…</p>}
-      {rows && !times.length && <p>No Mass was scheduled on this date.</p>}
-      {mass && <p><b>{names.length} served</b></p>}
-      <ol>{names.map((r) => <li key={r.name}>{r.name}</li>)}</ol>
-    </div>
+      </section>
+      <section className="card">
+        {error ? <p className="message">{error}</p> : !rows ? <p className="center">Loading…</p> : (
+          <>
+            <p className="total"><strong>{names.length}</strong>{names.length === 1 ? "server present" : "servers present"}</p>
+            {!times.length && <p className="center">No Mass was scheduled on this date.</p>}
+            {times.length > 0 && !names.length && <p className="center">No sign-ins for this Mass.</p>}
+            <ol>{names.map((r) => (
+              <li key={r.name}>{r.name}
+                <small>{new Date(r.signed_at).toLocaleTimeString("en-US", { timeZone: "Asia/Manila", hour: "numeric", minute: "2-digit" })}</small>
+              </li>
+            ))}</ol>
+          </>
+        )}
+      </section>
+    </>
   );
 }
 
@@ -71,7 +80,7 @@ export default function Directory() {
   if (!SHOW_SEARCH) return (
     <div className="directory">
       <button className="plain" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "Hide who served" : "View who served"}</button>
-      {open && <WhoServed />}
+      {open && <div className="results"><WhoServed /></div>}
     </div>
   );
 
