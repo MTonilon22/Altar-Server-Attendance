@@ -883,3 +883,17 @@ img.avatar {
 header{background:radial-gradient(circle at 50% 0%,#b3000c,#4a0103 80%)}
 header img{width:104px;height:104px;margin:0 auto 10px;border-radius:24px;box-shadow:0 0 0 3px #ffd45c,0 8px 20px #0006}
 .lb .pills button[aria-pressed=true]{color:#4a0103}
+
+.lb{background:#fff;color:#221b30;box-shadow:0 6px 20px #4a01031a}
+.lb h2{background:none;color:#8f0007}
+.lb .pills{background:#f7efed}
+.lb .pills button{color:#6d4a4a}
+.lb .pills button[aria-pressed=true]{background:#8f0007;color:#fff}
+.lb .period>button,.lb .when button{background:#fff;color:#8f0007;border:1px solid #ead9d7}
+.lb .rank{color:#b7860b}
+.lb em{color:#8f0007}
+.lb .rows li{background:#fbf5f3;color:#221b30}
+.lb .rows em{background:#8f0007;color:#fff}
+.lb .totals p{background:#fbf5f3}
+.lb .totals strong{color:#8f0007}
+.lb .place .avatar{box-shadow:0 6px 14px #0002}
