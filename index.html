@@ -5,15 +5,35 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>SPC Knights</title>
   <link rel="manifest" href="/manifest.webmanifest">
-  <meta name="theme-color" content="#3f1f68">
-  <link rel="icon" href="/spc-192.png">
-  <link rel="apple-touch-icon" href="/spc-apple.png">
+  <meta name="theme-color" content="#4a0103">
+  <link rel="icon" href="/knights-192.png">
+  <link rel="apple-touch-icon" href="/knights-apple.png">
   <meta name="apple-mobile-web-app-title" content="SPC Knights">
+  <style>
+    #splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:radial-gradient(circle at 50% 40%,#a80008,#4a0103 70%);transition:opacity .4s}
+    #splash img{width:min(56vw,220px);border-radius:28px;box-shadow:0 0 0 3px #ffd45c,0 18px 40px #0008;animation:rise .6s ease-out}
+    #splash div{width:44px;height:44px;border-radius:50%;border:4px solid #ffd45c44;border-top-color:#ffd45c;animation:spin .8s linear infinite}
+    #splash p{margin:0;color:#ffe9a8;font:600 1rem system-ui,sans-serif;letter-spacing:2px}
+    #splash.hide{opacity:0;pointer-events:none}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes rise{from{opacity:0;transform:scale(.9)}}
+  </style>
 </head>
 <body>
+  <div id="splash" role="status">
+    <img src="/knights-512.png" alt="SPC Knights">
+    <div></div>
+    <p>LOADING…</p>
+  </div>
   <div id="root"></div>
   <script type="module" src="/src/App.jsx"></script>
   <script>
+    // hide the loading screen once the page has loaded
+    addEventListener("load", () => setTimeout(() => {
+      const splash = document.getElementById("splash");
+      splash.classList.add("hide");
+      setTimeout(() => splash.remove(), 400);
+    }, 1200));
     if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js"));
   </script>
 </body>
