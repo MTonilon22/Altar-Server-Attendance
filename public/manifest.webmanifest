@@ -1,6 +1,6 @@
-{"name":"Altar Server Attendance","short_name":"Attendance","start_url":"/","display":"standalone",
+{"name":"SPC Knights","short_name":"SPC Knights","start_url":"/","display":"standalone",
 "background_color":"#f4f2f8","theme_color":"#3f1f68",
-"icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},
-{"src":"/icon-512.png","sizes":"512x512","type":"image/png"},
-{"src":"/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}],
+"icons":[{"src":"/spc-192.png","sizes":"192x192","type":"image/png"},
+{"src":"/spc-512.png","sizes":"512x512","type":"image/png"},
+{"src":"/spc-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}],
 "shortcuts":[{"name":"Admin","url":"/admin"}]}
