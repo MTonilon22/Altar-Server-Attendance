@@ -1,9 +1,49 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { db } from "./api.js";
 
 const time = (t) => { const [h, m] = t.split(":"); return `${h % 12 || 12}:${m} ${h < 12 ? "AM" : "PM"}`; };
 const day = (d) => new Date(`${d}T12:00`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+const SHOW_SEARCH = false; // change to true to bring back "Search an altar server"
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Manila" });
+
+function WhoServed() {
+  const [date, setDate] = useState(today());
+  const [picked, setPicked] = useState("");
+  const [rows, setRows] = useState(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let current = true; // ignore a slow answer for a date that was changed
+    setRows(null);
+    setError("");
+    db.rpc("who_served_public", { day: date }).then(({ data, error }) => {
+      if (!current) return;
+      if (error) setError("Could not load. Check your internet.");
+      else setRows(data);
+    });
+    return () => { current = false; };
+  }, [date]);
+
+  const times = [...new Set((rows ?? []).map((r) => r.mass_time))];
+  const mass = times.includes(picked) ? picked : times[0] ?? "";
+  const names = (rows ?? []).filter((r) => r.mass_time === mass && r.name);
+
+  return (
+    <div className="card">
+      <label className="field">Date<input type="date" value={date} onChange={(e) => setDate(e.target.value)} /></label>
+      <label className="field">Mass time
+        <select value={mass} onChange={(e) => setPicked(e.target.value)} disabled={!times.length}>
+          {times.length ? times.map((t) => <option key={t} value={t}>{time(t)}</option>) : <option value="">No Mass</option>}
+        </select>
+      </label>
+      {error && <p className="message">{error}</p>}
+      {!error && !rows && <p>Loading…</p>}
+      {rows && !times.length && <p>No Mass was scheduled on this date.</p>}
+      {mass && <p><b>{names.length} served</b></p>}
+      <ol>{names.map((r) => <li key={r.name}>{r.name}</li>)}</ol>
+    </div>
+  );
+}
 
 export default function Directory() {
   const [open, setOpen] = useState(false);
@@ -27,6 +67,13 @@ export default function Directory() {
     setRows(data);
     setMessage(data.length ? "" : "Nothing found.");
   }
+
+  if (!SHOW_SEARCH) return (
+    <div className="directory">
+      <button className="plain" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "Hide who served" : "View who served"}</button>
+      {open && <WhoServed />}
+    </div>
+  );
 
   return (
     <div className="directory">
