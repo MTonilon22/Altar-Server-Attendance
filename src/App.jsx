@@ -454,7 +454,7 @@ function Admin() {
 
 createRoot(document.getElementById("root")).render(
   <>
-    <header><span aria-hidden="true">✝</span><h1>SPC Knights</h1></header>
+    <header><img src="/knights-192.png" alt="" /><h1>SPC Knights</h1></header>
     <main>{location.pathname === "/admin" ? <Admin /> : <SignIn />}</main>
   </>
 );

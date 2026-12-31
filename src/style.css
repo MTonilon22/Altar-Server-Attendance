@@ -1,8 +1,8 @@
 :root {
-  --violet: #3f1f68;
+  --violet: #8f0007;
   --gold: #c9a227;
   --ink: #221b30;
-  --line: #ddd8e8;
+  --line: #ead9d7;
 }
 * {
   box-sizing: border-box;
@@ -10,7 +10,7 @@
 body {
   margin: 0;
   font-family: Lexend, system-ui, sans-serif;
-  background: #f4f2f8;
+  background: #fbf5f3;
   color: var(--ink);
 }
 header {
@@ -42,7 +42,7 @@ main {
   border-radius: 14px;
   padding: 20px;
   margin-bottom: 16px;
-  box-shadow: 0 6px 20px #3f1f6822;
+  box-shadow: 0 6px 20px #8f000722;
 }
 input,
 select {
@@ -141,7 +141,7 @@ li {
 }
 li small {
   float: right;
-  color: #6b6480;
+  color: #7a5c5c;
 }
 img {
   display: block;
@@ -176,7 +176,7 @@ nav {
   background: #fff;
   padding: 6px;
   border-radius: 14px;
-  box-shadow: 0 6px 20px #3f1f6822;
+  box-shadow: 0 6px 20px #8f000722;
   gap: 4px;
 }
 nav button {
@@ -257,7 +257,7 @@ nav button {
   height: 50px;
   padding: 2px;
   font-size: 0.95rem;
-  background: #f4f2f8;
+  background: #fbf5f3;
   color: var(--ink);
   border: 2px solid transparent;
 }
@@ -280,7 +280,7 @@ nav button {
 .overlay {
   position: fixed;
   inset: 0;
-  background: #1f0f3599;
+  background: #24000299;
   display: grid;
   place-items: center;
   padding: 16px;
@@ -329,7 +329,7 @@ nav button {
 }
 .hint {
   font-size: 0.85rem;
-  color: #6b6480;
+  color: #7a5c5c;
 }
 .toast {
   position: fixed;
@@ -381,15 +381,15 @@ nav button {
   border-radius: 18px;
   padding: 18px 14px;
   background:
-    radial-gradient(circle at 80% 10%, #a23ee8 0, transparent 45%),
-    linear-gradient(160deg, #5b16b0, #2a0673);
-  box-shadow: 0 10px 28px #2a067355;
+    radial-gradient(circle at 80% 10%, #d1121b 0, transparent 45%),
+    linear-gradient(160deg, #9d0008, #4a0103);
+  box-shadow: 0 10px 28px #4a010355;
 }
 .lb h2 {
   display: table;
   margin: 0 auto 14px;
   background: #fff;
-  color: #3a0d8a;
+  color: #8f0007;
   padding: 4px 14px;
   border-radius: 6px;
   font-size: 1.1rem;
@@ -408,7 +408,7 @@ nav button {
   padding: 9px 4px;
 }
 .lb .pills button[aria-pressed="true"] {
-  background: linear-gradient(90deg, #d76bf5, #7b3fe4);
+  background: linear-gradient(90deg, #ffd45c, #f0b51d);
 }
 .when {
   display: flex;
@@ -446,8 +446,8 @@ nav button {
 }
 .avatar {
   fill: #fff;
-  background: linear-gradient(150deg, #7b2fd6, #35088a);
-  border: 2px solid #c56bf5;
+  background: linear-gradient(150deg, #b3000c, #5c0004);
+  border: 2px solid #ffd45c;
   border-radius: 8px;
   width: 40px;
   height: 40px;
@@ -458,7 +458,7 @@ nav button {
   max-width: 88px;
   height: auto;
   aspect-ratio: 1;
-  box-shadow: 0 0 18px #c56bf599;
+  box-shadow: 0 0 18px #ffd45c99;
 }
 .p1 .avatar {
   border-color: #ffd45c;
@@ -476,7 +476,7 @@ nav button {
   align-items: center;
   gap: 10px;
   background: #fff;
-  color: #2a0673;
+  color: #4a0103;
   border: 0;
   border-radius: 10px;
   padding: 8px 10px;
@@ -493,7 +493,7 @@ nav button {
   overflow-wrap: anywhere;
 }
 .lb .rows em {
-  background: linear-gradient(90deg, #d76bf5, #5b3bc4);
+  background: linear-gradient(90deg, #ffd45c, #9d0008);
   color: #fff;
   border-radius: 6px;
   padding: 4px 10px;
@@ -572,11 +572,11 @@ nav button {
   text-align: left;
   padding: 12px;
   background: none;
-  color: #2a0673;
+  color: #4a0103;
   font-size: 0.95rem;
 }
 .lb .menu button[aria-pressed="true"] {
-  background: #efe6fc;
+  background: #fbe9e9;
 }
 .import {
   margin-top: 16px;
@@ -607,7 +607,7 @@ nav button {
   font-size: 0.9rem;
 }
 .warn.go {
-  background: #efe6fc;
+  background: #fbe9e9;
   color: var(--violet);
 }
 .head {
@@ -687,7 +687,7 @@ img.avatar {
   height: 44px;
   border-radius: 50%;
   fill: #fff;
-  background: #6b4a99;
+  background: #a8333a;
 }
 .people li {
   display: flex;
@@ -878,3 +878,8 @@ img.avatar {
 }
 
 .toast span{width:20px;height:20px;box-shadow:0 0 0 1.5px #fff}
+
+/* SPC theme */
+header{background:radial-gradient(circle at 50% 0%,#b3000c,#4a0103 80%)}
+header img{width:104px;height:104px;margin:0 auto 10px;border-radius:24px;box-shadow:0 0 0 3px #ffd45c,0 8px 20px #0006}
+.lb .pills button[aria-pressed=true]{color:#4a0103}
