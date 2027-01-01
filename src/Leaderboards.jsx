@@ -5,9 +5,9 @@ import { db } from "./api.js";
 
 // when each server was registered
 async function joinDates() {
-  const { data, error } = await db.from("servers").select("first_name, last_name, created_at");
+  const { data, error } = await db.from("servers").select("*");
   if (error) throw new Error("Could not load registration dates.");
-  return Object.fromEntries(data.map((s) => [`${s.first_name} ${s.last_name}`, s.created_at]));
+  return Object.fromEntries(data.map((s) => [`${s.first_name} ${s.last_name}`, s.deactivated_at ? null : s.reactivated_at ?? s.created_at]));
 }
 
 const show = (d, o) => new Date(`${d}T12:00`).toLocaleDateString("en-US", o);

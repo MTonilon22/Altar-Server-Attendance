@@ -1,3 +1,4 @@
+import Servers from "./Servers.jsx";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import QRCode from "qrcode";
@@ -449,7 +450,7 @@ function Admin() {
       <nav>{["Attendance", "Schedule", "Servers", "Leaderboards", "Profiles"].map((t) => (
         <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>{t}</button>
       ))}</nav>
-      {tab === "Attendance" ? <Leader /> : tab === "Profiles" ? <Profiles /> : tab === "Schedule" ? <Schedule /> : tab === "Leaderboards" ? <Leaderboards api={api} /> : <Members />}
+      {tab === "Attendance" ? <Leader /> : tab === "Profiles" ? <Profiles /> : tab === "Schedule" ? <Schedule /> : tab === "Leaderboards" ? <Leaderboards api={api} /> : <Servers />}
     </>
   );
 }

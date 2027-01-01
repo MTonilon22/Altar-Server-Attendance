@@ -69,6 +69,7 @@ export async function api(url, body) {
     const result = mass ? ok(await db.rpc("sign_in", { first: clean(body.first), last: clean(body.last), mass: mass.id })) : "no_mass";
     if (result === "not_registered") fail("Name not found.");
     if (result === "closed") fail("Sign-in for this Mass is not open.");
+    if (result === "inactive") fail("Your account is inactive. Please contact the admin.");
     if (result === "no_mass") fail("Please choose one of today's Masses.");
     return { message: result === "already" ? "already" : "ok" };
   }
@@ -101,6 +102,7 @@ export async function api(url, body) {
     const added = await addMasses(unique.map((u) => ({ mass_date: u.slice(0, 10), mass_time: u.slice(11) })));
     return { schedule: await schedule(), added, skipped: body.entries.length - added };
   }
+  if (path === "/api/joined") return Object.fromEntries((await servers()).map((s) => [full(s), s.created_at]));
   if (path === "/api/members") {
     if (body?.remove) {
       const s = (await servers()).find((x) => full(x) === body.remove);
