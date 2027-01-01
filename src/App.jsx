@@ -1,3 +1,4 @@
+import { useStayLoggedIn, logOut } from "./session.js";
 import Servers from "./Servers.jsx";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -422,7 +423,8 @@ function Admin() {
   const [email, setEmail] = useState("");
   const [ok, setOk] = useState(false);
   const [tried, setTried] = useState(false);
-  const [tab, setTab] = useState("Attendance");
+  const [tab, setTab] = useState(() => sessionStorage.getItem("tab") || "Attendance");
+  useStayLoggedIn(setOk, tab);
   const [toast, notify] = useToast();
 
   async function login(e) {
@@ -447,6 +449,7 @@ function Admin() {
   return (
     <>
       {toast}
+      <button className="plain logout" onClick={logOut}>Log out</button>
       <nav>{["Attendance", "Schedule", "Servers", "Leaderboards", "Profiles"].map((t) => (
         <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>{t}</button>
       ))}</nav>
