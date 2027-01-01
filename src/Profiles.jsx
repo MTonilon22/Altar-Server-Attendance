@@ -77,7 +77,12 @@ export default function Profiles() {
   useEffect(() => { load(); }, []);
 
   async function save(field, label, value) {
+    if (field.endsWith("_name")) {
+      value = value?.replace(/\s+/g, " ");
+      if (!value) { notify(`${label} cannot be empty.`, "error"); return false; }
+    }
     const { error } = await db.from("servers").update({ [field]: value }).eq("id", id);
+    if (error?.code === "23505") { notify("Another server is already registered with that name.", "error"); return false; }
     if (error) { notify(`${label} was not saved. Please try again.`, "error"); return false; }
     notify(`${label} has been saved successfully.`);
     load();
@@ -107,6 +112,8 @@ export default function Profiles() {
               <div key={m.key}><small>{m.count}</small><i style={{ height: `${(m.count / top) * 90}px` }} /><span>{m.name}</span></div>
             ))}
           </div>
+          <EditField key={`f${id}`} label="First name" value={picked.first_name} onSave={(v) => save("first_name", "First name", v)} />
+          <EditField key={`l${id}`} label="Last name" value={picked.last_name} onSave={(v) => save("last_name", "Last name", v)} />
           <EditField key={`b${id}`} label="Birthday" type="date" value={picked.birthdate ?? ""} onSave={(v) => save("birthdate", "Birthday", v)} />
           <EditField key={`a${id}`} label="Address" value={picked.address ?? ""} onSave={(v) => save("address", "Address", v)} />
           <button className="plain" onClick={() => setId(null)}>Back</button>
