@@ -81,6 +81,10 @@ export default function Profiles() {
       value = value?.replace(/\s+/g, " ");
       if (!value) { notify(`${label} cannot be empty.`, "error"); return false; }
     }
+    if (field.endsWith("_number") && value) {
+      const digits = value.replace(/\D/g, "").length;
+      if (!/^\+?[\d\s-]+$/.test(value) || digits < 7 || digits > 15) { notify(`${label} is not a valid phone number.`, "error"); return false; }
+    }
     const { error } = await db.from("servers").update({ [field]: value }).eq("id", id);
     if (error?.code === "23505") { notify("Another server is already registered with that name.", "error"); return false; }
     if (error) { notify(`${label} was not saved. Please try again.`, "error"); return false; }
@@ -116,6 +120,10 @@ export default function Profiles() {
           <EditField key={`l${id}`} label="Last name" value={picked.last_name} onSave={(v) => save("last_name", "Last name", v)} />
           <EditField key={`b${id}`} label="Birthday" type="date" value={picked.birthdate ?? ""} onSave={(v) => save("birthdate", "Birthday", v)} />
           <EditField key={`a${id}`} label="Address" value={picked.address ?? ""} onSave={(v) => save("address", "Address", v)} />
+          <EditField key={`c${id}`} label="Contact number" type="tel" value={picked.contact_number ?? ""} onSave={(v) => save("contact_number", "Contact number", v)} />
+          <b>In case of emergency</b>
+          <EditField key={`en${id}`} label="Contact person" value={picked.emergency_name ?? ""} onSave={(v) => save("emergency_name", "Emergency contact person", v)} />
+          <EditField key={`ec${id}`} label="Contact person's number" type="tel" value={picked.emergency_number ?? ""} onSave={(v) => save("emergency_number", "Emergency number", v)} />
           <button className="plain" onClick={() => setId(null)}>Back</button>
         </>
       ) : (
