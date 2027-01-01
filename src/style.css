@@ -938,3 +938,7 @@ fieldset input:disabled+span{background:#eee9e8;color:#8d8282;cursor:not-allowed
 .edit input[readonly]{background:#ececec;color:#444}
 .edit button{width:48px;height:52px;flex:none;margin:0 0 12px;padding:0;display:grid;place-items:center;background:none;color:#221b30}
 
+
+.edit .field input{margin:0;height:42px;padding:8px 12px;font-size:.9rem}
+.edit button{height:42px;width:42px;margin:0 0 12px}
+.edit button svg{width:20px;height:20px}
