@@ -942,3 +942,7 @@ fieldset input:disabled+span{background:#eee9e8;color:#8d8282;cursor:not-allowed
 .edit .field input{margin:0;height:42px;padding:8px 12px;font-size:.9rem}
 .edit button{height:42px;width:42px;margin:0 0 12px}
 .edit button svg{width:20px;height:20px}
+
+.edit .field input{margin-top:8px}
+.edit .field{margin-bottom:16px}
+.edit button{margin-bottom:16px}
