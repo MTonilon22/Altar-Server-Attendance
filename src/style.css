@@ -977,3 +977,5 @@ fieldset label span small{font-size:.8rem}
 .profile .contact a{color:#8f0007;font-weight:600;text-decoration:none}
 .profile .contact em{font-size:.85rem;color:#8d8282}
 
+
+select{-webkit-appearance:none;appearance:none;padding-right:46px;background-repeat:no-repeat;background-position:right 16px center;background-size:16px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23221b30' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
