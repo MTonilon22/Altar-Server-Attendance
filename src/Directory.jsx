@@ -66,14 +66,14 @@ function ServerSearch() {
     setRows(null);
     setMessage("Searching…");
     const { data, error } = await db.rpc("server_search", { code, search: name.trim() });
-    if (error) return setMessage(/wrong_code/.test(error.message) ? "Wrong group code. Ask your admin." : "Could not load. Check your internet.");
+    if (error) return setMessage(/wrong_code/.test(error.message) ? "Wrong secret code. Ask your admin." : "Could not load. Check your internet.");
     setRows(data);
     setMessage(data.length ? "" : "No server found with that name.");
   }
 
   return (
     <form className="card" onSubmit={search}>
-      <label className="field">Group code<input type="password" value={code} onChange={(e) => setCode(e.target.value)} required /></label>
+      <label className="field">Secret code<input type="password" value={code} onChange={(e) => setCode(e.target.value)} required /></label>
       <label className="field">Server name<input value={name} onChange={(e) => setName(e.target.value)} minLength={2} required /></label>
       <button>Search</button>
       {message && <p className="message" role="status">{message}</p>}
