@@ -18,24 +18,24 @@ export async function draw({ name, rank, category, period, dates }) {
   await Promise.all([`700 40px ${SERIF}`, `400 40px ${SERIF}`, `400 40px ${SANS}`, `700 40px ${SANS}`, `italic 700 40px ${SCRIPT}`].map((f) => document.fonts.load(f)));
 
   const bg = c.createRadialGradient(W / 2, H / 2, 100, W / 2, H / 2, 1000);
-  bg.addColorStop(0, "#fffdf6"); bg.addColorStop(1, "#f8e7b8");
+  bg.addColorStop(0, "#b3000c"); bg.addColorStop(1, "#4a0103");
   c.fillStyle = bg; c.fillRect(0, 0, W, H);
-  c.strokeStyle = "#8f0007"; c.lineWidth = 36; c.strokeRect(30, 30, W - 60, H - 60);
-  c.strokeStyle = "#c9a227"; c.lineWidth = 6; c.strokeRect(80, 80, W - 160, H - 160);
+  c.strokeStyle = "#c9a227"; c.lineWidth = 36; c.strokeRect(30, 30, W - 60, H - 60);
+  c.strokeStyle = "#ffd45c"; c.lineWidth = 4; c.strokeRect(80, 80, W - 160, H - 160);
   c.drawImage(await load("/knights-512.png"), 120, 120, 170, 170);
 
-  const ink = "#361c06";
+  const ink = "#fff6df", gilt = "#ffd45c";
   c.textAlign = "center";
   const line = (text, y, size, font, weight = "400", color = ink) => {
     do c.font = `${weight} ${size}px ${font}`;
     while (c.measureText(text).width > W - 300 && --size > 18); // shrink long text to fit
     c.fillStyle = color; c.fillText(text, W / 2, y);
   };
-  line("CERTIFICATE", 270, 140, SERIF, "700");
+  line("CERTIFICATE", 270, 140, SERIF, "700", gilt);
   line("OF APPRECIATION", 348, 56, SERIF);
-  line("The Cebu Archdiocesan Shrine of Saint Pedro Calungsod", 430, 34, SERIF, "700", "#8f0007");
+  line("The Cebu Archdiocesan Shrine of Saint Pedro Calungsod", 430, 34, SERIF, "700", gilt);
   line("THIS CERTIFICATE IS PRESENTED TO", 505, 30, SANS, "700");
-  line(name, 650, 130, SCRIPT, "italic 700");
+  line(name, 650, 130, SCRIPT, "italic 700", gilt);
   c.fillStyle = ink; c.fillRect(W / 2 - 520, 695, 1040, 3);
 
   const award = category === "Early birds" ? "Top Early Bird" : "Most Active";
@@ -43,21 +43,36 @@ export async function draw({ name, rank, category, period, dates }) {
   line(`(${dates}). Your faithful and dedicated service at the altar`, 812, 31, SANS);
   line("is a blessing to our shrine and is deeply appreciated.", 859, 31, SANS);
 
-  // gold seal with ribbons
-  const x = W / 2, y = 1000;
-  c.fillStyle = "#d9b64a";
+  // gold medal: ribbons, scalloped edge, raised rim and brushed-metal centre
+  const x = W / 2, y = 985;
+  const gradient = (...stops) => {
+    const g = c.createLinearGradient(x - 110, y - 110, x + 110, y + 150);
+    stops.forEach((color, i) => g.addColorStop(i / (stops.length - 1), color));
+    return g;
+  };
+  const circle = (r, fill) => { c.fillStyle = fill; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); };
+
+  c.fillStyle = gradient("#fff3bd", "#d9b44a", "#f8e596");
   for (const d of [-1, 1]) {
-    c.beginPath(); c.moveTo(x + d * 10, y + 40); c.lineTo(x + d * 95, y + 145); c.lineTo(x + d * 55, y + 135); c.lineTo(x + d * 38, y + 172); c.lineTo(x - d * 10, y + 70); c.fill();
+    c.beginPath();
+    [[12, 50], [72, 45], [112, 142], [78, 133], [60, 163], [6, 75]].forEach(([dx, dy], i) => c[i ? "lineTo" : "moveTo"](x + d * dx, y + dy));
+    c.fill();
   }
+  c.save();
+  c.shadowColor = "#0005"; c.shadowBlur = 16; c.shadowOffsetY = 6;
+  c.fillStyle = gradient("#fff0ae", "#b88a1e", "#f6dd7d", "#a87a14");
   c.beginPath();
-  for (let i = 0; i < 48; i++) {
-    const r = i % 2 ? 92 : 103, t = (i * Math.PI) / 24;
+  for (let i = 0; i <= 360; i += 2) {
+    const t = (i * Math.PI) / 180, r = 101 + 7 * Math.abs(Math.sin(9 * t));
     c.lineTo(x + r * Math.cos(t), y + r * Math.sin(t));
   }
   c.fill();
-  const gold = c.createLinearGradient(x - 70, y - 70, x + 70, y + 70);
-  gold.addColorStop(0, "#fff0b0"); gold.addColorStop(0.5, "#c9a227"); gold.addColorStop(1, "#f7dc80");
-  c.fillStyle = gold; c.beginPath(); c.arc(x, y, 68, 0, Math.PI * 2); c.fill();
+  c.restore();
+  circle(88, gradient("#9a7012", "#ffefa8", "#a87a14"));
+  circle(79, gradient("#fff4bf", "#c39527", "#ffe894"));
+  const shine = c.createConicGradient(-Math.PI / 4, x, y);
+  ["#fff6c8", "#c89b2c", "#f3d56b", "#a77d18", "#fff1b0", "#c89b2c", "#f3d56b", "#a77d18", "#fff6c8"].forEach((color, i) => shine.addColorStop(i / 8, color));
+  circle(66, shine);
 
   for (const [sx, title] of [[430, "COORDINATOR"], [W - 430, "PARISH PRIEST"]]) {
     c.fillStyle = ink; c.fillRect(sx - 190, 1050, 380, 3);
