@@ -984,3 +984,5 @@ select{-webkit-appearance:none!important;appearance:none!important;padding-right
 select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center/16px!important}
 
 header h1{font-family:'Times New Roman',Tinos,Times,serif;font-weight:700;font-size:2rem;letter-spacing:.5px}
+
+.totals[aria-label="Absences"]{display:none}
