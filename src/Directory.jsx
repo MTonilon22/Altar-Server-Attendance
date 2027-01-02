@@ -85,7 +85,7 @@ function ServerSearch() {
             <p><strong>{r.total}</strong>Total served</p>
             <p><strong>{r.this_month}</strong>This month</p>
           </div>
-          <p className="last">Last served: {r.last_served ? day(r.last_served) : "Not yet"}</p>
+          <p className="last">Last served: {r.last_served ? day(r.last_served) : "Not yet"}{r.last_time && <><br />{time(r.last_time)} Mass</>}</p>
           <div className="contact"><small>Contact number</small><Phone n={r.contact_number} /></div>
           <div className="contact urgent"><small>In case of emergency</small><span>{r.emergency_name || "Not added"}</span><Phone n={r.emergency_number} /></div>
         </article>
