@@ -999,3 +999,7 @@ header h1{font-family:'Times New Roman',Tinos,Times,serif;font-weight:700;font-s
 .lb .period>button,.lb .generate{height:42px;padding:0 10px;font-size:.75rem;white-space:nowrap}
 .lb .period>button{min-width:112px}
 .lb .period>.menu{right:auto;left:0}
+
+.members small{white-space:nowrap}
+.members small b{display:table;margin:2px 0 4px}
+.members li>button{padding:6px 8px;font-size:.75rem}
