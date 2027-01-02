@@ -986,3 +986,6 @@ select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
 header h1{font-family:'Times New Roman',Tinos,Times,serif;font-weight:700;font-size:2rem;letter-spacing:.5px}
 
 .totals[aria-label="Absences"]{display:none}
+
+.directory>button[aria-expanded]::after{content:"\25BC";margin-left:10px;font-size:.7em}
+.directory>button[aria-expanded=true]::after{content:"\25B2"}
