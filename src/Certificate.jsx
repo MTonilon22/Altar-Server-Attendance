@@ -19,8 +19,9 @@ async function download({ name, rank, category, period, dates }) {
     while (c.measureText(text).width > W - 260 && --size > 20); // shrink long names to fit
     c.fillStyle = color; c.fillText(text, W / 2, y);
   };
-  line("SPC KNIGHTS", 385, 38, "#8f0007", "bold");
-  line("Certificate of Appreciation", 490, 92, "#8f0007", "bold");
+  line("The Cebu Archdiocesan Shrine of Saint Pedro Calungsod", 372, 40, "#221b30", "bold");
+  line("SPC KNIGHTS", 418, 30, "#8f0007", "bold");
+  line("Certificate of Appreciation", 490, 88, "#8f0007", "bold");
   line("is proudly presented to", 565, 38, "#221b30", "italic");
   line(name, 690, 104, "#221b30", "bold");
   c.fillStyle = "#c9a227"; c.fillRect(W / 2 - 420, 720, 840, 4);
@@ -42,14 +43,31 @@ async function download({ name, rank, category, period, dates }) {
 
 export default function Certificates({ list, category, period, dates }) {
   const [error, setError] = useState("");
+  const [open, setOpen] = useState(false);
+  function make(name, rank) {
+    setOpen(false);
+    setError("");
+    download({ name, rank, category, period, dates }).catch(() => setError("Could not create it. Check your internet."));
+  }
+
   return (
     <div className="certificates">
-      <b>Certificates of appreciation</b>
-      {list.map((p, rank) => (
-        <button key={p.name} className="plain" onClick={() => { setError(""); download({ name: p.name, rank, category, period, dates }).catch(() => setError("The certificate could not be created. Check your internet.")); }}>
-          ⬇ Top {rank + 1}: {p.name}
-        </button>
-      ))}
+      <button className="generate" aria-haspopup="true" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 100 12 6 6 0 000-12zM8.5 14L7 21l5-3 5 3-1.5-7" />
+        </svg>
+        Generate certificate
+      </button>
+      {open && (
+        <>
+          <div className="backdrop" onClick={() => setOpen(false)} />
+          <div className="menu">
+            {list.map((p, rank) => (
+              <button key={p.name} onClick={() => make(p.name, rank)}>Top {rank + 1}: {p.name}</button>
+            ))}
+          </div>
+        </>
+      )}
       {error && <p className="message">{error}</p>}
     </div>
   );

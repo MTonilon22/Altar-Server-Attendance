@@ -989,3 +989,8 @@ header h1{font-family:'Times New Roman',Tinos,Times,serif;font-weight:700;font-s
 
 .directory>button[aria-expanded]::after{content:"\25BC";margin-left:10px;font-size:.7em}
 .directory>button[aria-expanded=true]::after{content:"\25B2"}
+
+.lb .period{gap:8px;align-items:center;flex-wrap:wrap}
+.lb .certificates{position:relative;order:2}
+.lb .generate{display:flex;align-items:center;gap:6px;width:auto;padding:11px 14px;border-radius:24px;background:#8f0007;color:#fff;font-size:.8rem}
+.lb .certificates .menu{width:230px;right:0}

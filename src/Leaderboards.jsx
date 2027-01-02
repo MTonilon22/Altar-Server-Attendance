@@ -52,6 +52,7 @@ export default function Leaderboards({ api }) {
         {boards.map(([n], i) => <button key={n} aria-pressed={tab === i} onClick={() => setTab(i)}>{n}</button>)}
       </div>
       <div className="period">
+        {tab !== 2 && list.length > 0 && <Certificates list={list.slice(0, 3)} category={name} period={period} dates={title} />}
         <button aria-haspopup="true" aria-expanded={menu} onClick={() => setMenu(!menu)}>
           📅 {names[period]} ▾
         </button>
@@ -94,7 +95,6 @@ export default function Leaderboards({ api }) {
         </>
       )}
 
-      {tab !== 2 && list.length > 0 && <Certificates list={list.slice(0, 3)} category={name} period={period} dates={title} />}
       <div className="totals" aria-label={name}>
         <p><strong>{s.served}</strong>Masses served</p>
         <p><strong>{s.scheduled}</strong>Masses scheduled</p>
