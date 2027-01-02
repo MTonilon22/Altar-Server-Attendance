@@ -53,7 +53,7 @@ function WhoServed() {
   );
 }
 
-const Phone = ({ n }) => (n ? <a href={`tel:${n}`}>{n}</a> : "Not added");
+const Phone = ({ n }) => (n ? <a href={`tel:${n}`}>📞 {n}</a> : <em>No number added</em>);
 
 function ServerSearch() {
   const [code, setCode] = useState("");
@@ -78,11 +78,17 @@ function ServerSearch() {
       <button>Search</button>
       {message && <p className="message" role="status">{message}</p>}
       {rows?.map((r) => (
-        <div className="entry" key={r.name}>
-          <b>{r.name}</b>
-          <p>Masses served: {r.total}<br />This month: {r.this_month}<br />Last served: {r.last_served ? day(r.last_served) : "Not yet"}</p>
-          <p>Contact number: <Phone n={r.contact_number} /><br />Emergency contact: {r.emergency_name || "Not added"}<br />Emergency number: <Phone n={r.emergency_number} /></p>
-        </div>
+        <article className="profile" key={r.name}>
+          {r.photo ? <img className="face" src={r.photo} alt="" /> : <span className="face" aria-hidden="true">{r.name[0]}</span>}
+          <h3>{r.name}</h3>
+          <div className="stats">
+            <p><strong>{r.total}</strong>Total served</p>
+            <p><strong>{r.this_month}</strong>This month</p>
+          </div>
+          <p className="last">Last served: {r.last_served ? day(r.last_served) : "Not yet"}</p>
+          <div className="contact"><small>Contact number</small><Phone n={r.contact_number} /></div>
+          <div className="contact urgent"><small>In case of emergency</small><span>{r.emergency_name || "Not added"}</span><Phone n={r.emergency_number} /></div>
+        </article>
       ))}
     </form>
   );

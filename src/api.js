@@ -38,6 +38,13 @@ async function addMasses(rows) {
 
 async function photos() {
   const list = (await servers()).filter((s) => s.photo_path);
+  // photos uploaded before server search had photos: save a copy that the search can show
+  for (const s of list.filter((x) => !x.thumb)) {
+    const { data } = await db.storage.from("photos").download(s.photo_path);
+    if (!data) continue;
+    const thumb = await new Promise((done) => { const r = new FileReader(); r.onload = () => done(r.result); r.readAsDataURL(data); });
+    await db.from("servers").update({ thumb }).eq("id", s.id);
+  }
   if (!list.length) return {};
   const signed = ok(await db.storage.from("photos").createSignedUrls(list.map((s) => s.photo_path), 3600));
   return Object.fromEntries(list.map((s, i) => [full(s), signed[i].signedUrl]));
@@ -127,7 +134,7 @@ export async function api(url, body) {
         const blob = await (await fetch(body.photo)).blob();
         ok(await db.storage.from("photos").upload(photo_path, blob, { contentType: "image/jpeg" }));
       }
-      ok(await db.from("servers").update({ photo_path }).eq("id", s.id));
+      ok(await db.from("servers").update({ photo_path, thumb: body.remove ? null : body.photo }).eq("id", s.id));
       if (s.photo_path) await db.storage.from("photos").remove([s.photo_path]);
     }
     return photos();
