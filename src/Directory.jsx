@@ -57,11 +57,17 @@ const Phone = ({ n }) => (n ? <a href={`tel:${n}`}>📞 {n}</a> : <em>No number 
 
 function ServerSearch() {
   const [code, setCode] = useState("");
+  const [tried, setTried] = useState(false);
+  const codeError = tried && !code.trim() ? "This field is required." : "";
   const [name, setName] = useState("");
+  const nameError = !tried ? "" : !name.trim() ? "This field is required." : name.trim().length < 2 ? "Enter at least 2 letters." : "";
   const [rows, setRows] = useState(null);
   const [message, setMessage] = useState("");
 
   async function search(e) {
+    e.preventDefault();
+    setTried(true);
+    if (!code.trim() || name.trim().length < 2) { setRows(null); setMessage(""); return; }
     e.preventDefault();
     setRows(null);
     setMessage("Searching…");
@@ -72,9 +78,9 @@ function ServerSearch() {
   }
 
   return (
-    <form className="card" onSubmit={search}>
-      <label className="field">Secret code<input type="password" value={code} onChange={(e) => setCode(e.target.value)} required /></label>
-      <label className="field">Server name<input value={name} onChange={(e) => setName(e.target.value)} minLength={2} required /></label>
+    <form className="card" noValidate onSubmit={search}>
+      <label className={`field ${codeError ? "invalid" : ""}`}><span className="head"><span>Secret code</span><small role="alert">{codeError}</small></span><input type="password" value={code} onChange={(e) => setCode(e.target.value)} required /></label>
+      <label className={`field ${nameError ? "invalid" : ""}`}><span className="head"><span>Server name</span><small role="alert">{nameError}</small></span><input value={name} onChange={(e) => setName(e.target.value)} minLength={2} required /></label>
       <button>Search</button>
       {message && <p className="message" role="status">{message}</p>}
       {rows?.map((r) => (
