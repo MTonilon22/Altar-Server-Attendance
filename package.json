@@ -8,6 +8,9 @@
   },
   "dependencies": {
     "@fontsource/lexend": "5.1.0",
+    "@fontsource/lobster-two": "5.1.0",
+    "@fontsource/montserrat": "5.1.0",
+    "@fontsource/noto-serif": "5.1.0",
     "@supabase/supabase-js": "^2.121.0",
     "qrcode": "1.5.4",
     "react": "18.3.1",
