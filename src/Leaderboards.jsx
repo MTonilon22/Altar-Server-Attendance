@@ -1,3 +1,4 @@
+import Certificates from "./Certificate.jsx";
 import React, { useEffect, useState } from "react";
 import { range, stats } from "./stats.js";
 import { Avatar } from "./Photo.jsx";
@@ -93,6 +94,7 @@ export default function Leaderboards({ api }) {
         </>
       )}
 
+      {tab !== 2 && list.length > 0 && <Certificates list={list.slice(0, 3)} category={name} period={period} dates={title} />}
       <div className="totals" aria-label={name}>
         <p><strong>{s.served}</strong>Masses served</p>
         <p><strong>{s.scheduled}</strong>Masses scheduled</p>
