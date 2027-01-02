@@ -102,7 +102,7 @@ export default function Directory() {
     <div className="directory">
       <button className="plain" aria-expanded={view === "served"} onClick={() => toggle("served")}>{view === "served" ? "Hide who served" : "View who served"}</button>
       {view === "served" && <div className="results"><WhoServed /></div>}
-      <button className="plain" aria-expanded={view === "search"} onClick={() => toggle("search")}>{view === "search" ? "Hide server search" : "Search an altar server"}</button>
+      <button className="plain" aria-expanded={view === "search"} onClick={() => toggle("search")}>{view === "search" ? "Hide server search" : "Emergency Contacts"}</button>
       {view === "search" && <div className="results"><ServerSearch /></div>}
     </div>
   );
