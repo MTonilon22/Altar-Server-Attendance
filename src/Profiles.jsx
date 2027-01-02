@@ -35,7 +35,7 @@ function statsFor(server, masses) {
   const months = Array.from({ length: 6 }, (_, i) => {
     const d = new Date(+today.slice(0, 4), +today.slice(5, 7) - 6 + i, 1, 12);
     const key = isoDay(d).slice(0, 7);
-    return { key, name: d.toLocaleDateString("en-US", { month: "short" }), count: served.filter((a) => a.masses.mass_date.startsWith(key)).length };
+    return { key, name: d.toLocaleDateString("en-US", { month: "short" }), count: served.filter((a) => a.masses.mass_date.startsWith(key)).length + (server.past_counts ?? []).filter((p) => p.month.startsWith(key)).reduce((n, p) => n + p.served, 0) };
   });
   // Masses this month that this server attended, or missed after registering
   const attended = new Set(served.map((a) => a.mass_id));
@@ -46,7 +46,7 @@ function statsFor(server, masses) {
     return attended.has(m.id) || (start > joined && now - start > 90 * 60000);
   });
   const present = expected.filter((m) => attended.has(m.id)).length;
-  return { total: served.length, month: months[5].count, months, present, expected: expected.length };
+  return { total: served.length + (server.past_counts ?? []).reduce((n, p) => n + p.served, 0), month: months[5].count, months, present, expected: expected.length };
 }
 
 export default function Profiles() {
@@ -66,7 +66,7 @@ export default function Profiles() {
 
   async function load() {
     const [servers, all] = await Promise.all([
-      db.from("servers").select("*, attendance(mass_id, masses(mass_date))").order("first_name"),
+      db.from("servers").select("*, attendance(mass_id, masses(mass_date)), past_counts(month, served)").order("first_name"),
       db.from("masses").select("id, mass_date, mass_time").order("mass_date", { ascending: false }),
     ]);
     if (servers.error || all.error) return notify("Could not load the profiles.", "error");
