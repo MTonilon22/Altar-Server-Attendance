@@ -1003,3 +1003,8 @@ header h1{font-family:'Times New Roman',Tinos,Times,serif;font-weight:700;font-s
 .members small{white-space:nowrap}
 .members small b{display:table;margin:2px 0 4px}
 .members li>button{padding:6px 8px;font-size:.75rem}
+
+.members label{display:none}
+.who-photo{text-align:center}
+.who-photo label{display:inline-block;position:relative;margin-top:10px;font-size:.85rem;color:#8f0007;text-decoration:underline;cursor:pointer}
+.who-photo input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}

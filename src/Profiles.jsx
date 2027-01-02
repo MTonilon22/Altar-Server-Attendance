@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { api, db } from "./api.js";
-import { Avatar } from "./Photo.jsx";
+import { Avatar, shrink } from "./Photo.jsx";
 
 const manila = { timeZone: "Asia/Manila" };
 const isoDay = (d) => d.toLocaleDateString("en-CA", manila);
@@ -101,7 +101,17 @@ export default function Profiles() {
     <section className="card">
       {picked ? (
         <>
-          <div className="who-photo"><Avatar src={photos[picked.name]} /></div>
+          <div className="who-photo"><Avatar src={photos[picked.name]} />
+            <label>{photos[picked.name] ? "Edit photo" : "Add photo"}
+              <input type="file" accept="image/*" onChange={async (e) => {
+                const file = e.target.files[0];
+                e.target.value = "";
+                if (!file) return;
+                try { setPhotos(await api("/api/photos", { name: picked.name, photo: await shrink(file) })); notify("Photo has been saved successfully."); }
+                catch { notify("That photo could not be saved. Please use a JPG or PNG image.", "error"); }
+              }} />
+            </label>
+          </div>
           <p className="day">{picked.name}</p>
           <div className="tiles">
             <p><strong>{s.total}</strong>Total Masses served</p>
